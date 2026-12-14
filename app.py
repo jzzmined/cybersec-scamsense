@@ -183,7 +183,7 @@ st.markdown(
     .meter-foot span { position: absolute; top: 0; white-space: nowrap; }
     .meter-foot .lo { left: 0; }
     .meter-foot .hi { right: 0; }
-    .meter-foot .thr { transform: translateX(-50%); color: var(--ink); font-weight: 600; }
+    .meter-foot .thr { color: var(--ink); font-weight: 600; }
     .mini-stat { background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
     .mini-stat-label { color: var(--muted); font-size: .72rem; font-weight: 500; }
     .mini-stat-value { color: var(--ink); font-size: 1.1rem; font-weight: 800; }
@@ -489,13 +489,17 @@ def meter_html(score, level="medium"):
     pct = min(max(score, 0), 1) * 100
     color = LEVEL_COLORS.get(level, "#e0a100")
     tpos = THRESHOLD * 100
-    label_pos = max(14, min(86, tpos))          # keep the label inside the bar, centred under the tick
+    # Anchor the label to the tick on the side with more room, so it never touches the 0 or 1 labels
+    if tpos <= 60:
+        thr_style = f"left:{tpos:.1f}%;padding-left:10px"
+    else:
+        thr_style = f"left:{tpos:.1f}%;transform:translateX(-100%);padding-right:10px"
     return (
         f'<div class="meter"><div class="meter-head"><span>Fraud-risk score (0 to 1)</span><b>{score:.2f}</b></div>'
         f'<div class="meter-track"><div class="meter-fill" style="width:{pct:.1f}%;background:{color}"></div>'
         f'<div class="meter-tick" style="left:{tpos:.1f}%" title="Alert threshold"></div></div>'
         f'<div class="meter-foot"><span class="lo">0</span>'
-        f'<span class="thr" style="left:{label_pos:.1f}%">Alert threshold {THRESHOLD:.2f}</span>'
+        f'<span class="thr" style="{thr_style}">Alert threshold {THRESHOLD:.2f}</span>'
         f'<span class="hi">1</span></div></div>'
     )
 
