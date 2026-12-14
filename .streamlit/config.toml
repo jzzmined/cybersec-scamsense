@@ -1,0 +1,16 @@
+# Put this file at:  cybersec-scamsense\.streamlit\config.toml
+# It forces the light ScamSense theme so the page looks the same on every computer
+# (without it, Streamlit follows the browser's dark mode and some boxes turn black).
+[theme]
+base = "light"
+primaryColor = "#153975"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f8fd"
+textColor = "#102950"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

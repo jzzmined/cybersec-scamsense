@@ -1,0 +1,43 @@
+{
+  "model": "Stack: TF-IDF + logistic regression text score + structural features -> random forest",
+  "variant": "stack_a",
+  "threshold": 0.246,
+  "target_recall_rule": 0.85,
+  "sklearn_version": "1.6.1",
+  "input_fields": [
+    "title",
+    "company_profile",
+    "description",
+    "requirements",
+    "benefits",
+    "salary_range",
+    "employment_type",
+    "required_experience",
+    "required_education",
+    "industry",
+    "function",
+    "department",
+    "location",
+    "has_company_logo",
+    "has_questions",
+    "telecommuting"
+  ],
+  "label_map": {
+    "0": "legitimate",
+    "1": "fraudulent"
+  },
+  "score": "random-forest vote share (0 to 1), not a calibrated probability",
+  "test_metrics": {
+    "accuracy": 0.9839370078740157,
+    "precision": 0.7948717948717948,
+    "recall": 0.8671328671328671,
+    "f1": 0.8294314381270903,
+    "auc": 0.9907847759101057,
+    "avg_precision": 0.9130842093072695,
+    "threshold": 0.246,
+    "TN": 3000.0,
+    "FP": 32.0,
+    "FN": 19.0,
+    "TP": 124.0
+  }
+}
