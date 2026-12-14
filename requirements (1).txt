@@ -3,4 +3,4 @@ pandas
 numpy
 scipy
 joblib
-scikit-learn
+scikit-learn==X.Y.Z
