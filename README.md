@@ -2,7 +2,8 @@
 
 ScamSense classifies a job posting as **Legitimate** or **Fraudulent** from its text. It was built for CST 9/L – Machine Learning at the University of Mindanao, College of Computing Education (1st Semester, 2nd Term, S.Y. 2026–2027).
 
-**Authors:** Lyka Jane L. Cabillan | Jasmine Z. Cadeliña
+**Authors:**
+Lyka Jane L. Cabillan || Jasmine Z. Cadeliña
 
 > ScamSense is an advisory tool. It gives a risk score, not a probability, and a "Legitimate" result is not a guarantee of safety.
 
